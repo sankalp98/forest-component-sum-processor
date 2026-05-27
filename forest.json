@@ -1,0 +1,57 @@
+{
+  "nodes": [
+    { "id": 10, "weight": 5 },
+    { "id": 20, "weight": 7 },
+    { "id": 30, "weight": 3 },
+    { "id": 40, "weight": 12 },
+    { "id": 50, "weight": -2 },
+    { "id": 60, "weight": 0 },
+    { "id": 70, "weight": 9 },
+    { "id": 80, "weight": 4 }
+  ],
+  "edges": [
+    { "u": 10, "v": 20 },
+    { "u": 20, "v": 30 },
+    { "u": 30, "v": 40 },
+    { "u": 50, "v": 60 },
+    { "u": 60, "v": 70 }
+  ],
+  "operations": [
+    { "type": "query_sum", "id": 10 },
+    { "type": "query_sum", "id": 50 },
+    { "type": "query_sum", "id": 80 },
+
+    { "type": "delete_edge", "u": 20, "v": 30 },
+    { "type": "query_sum", "id": 10 },
+    { "type": "query_sum", "id": 40 },
+
+    { "type": "update_weight", "id": 30, "weight": 20 },
+    { "type": "query_sum", "id": 40 },
+
+    { "type": "delete_edge", "u": 70, "v": 60 },
+    { "type": "query_sum", "id": 50 },
+    { "type": "query_sum", "id": 70 },
+
+    { "type": "update_weight", "id": 80, "weight": 15 },
+    { "type": "query_sum", "id": 80 },
+
+    { "type": "delete_edge", "u": 30, "v": 40 },
+    { "type": "query_sum", "id": 30 },
+    { "type": "query_sum", "id": 40 },
+
+    { "type": "delete_edge", "u": 30, "v": 40 },
+    { "type": "query_sum", "id": 30 },
+
+    { "type": "update_weight", "id": 999, "weight": 1 },
+    { "type": "query_sum", "id": 999 },
+
+    { "type": "delete_edge", "u": 10 },
+    { "type": "bad_operation" },
+    "noise entry",
+    12345,
+    { "not_an_operation": true },
+
+    { "type": "update_weight", "id": 50, "weight": 8 },
+    { "type": "query_sum", "id": 50 }
+  ]
+}
